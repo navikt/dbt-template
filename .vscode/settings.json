@@ -22,15 +22,7 @@
     // Åpner hver terminal i riktig mappe
     //"terminal.integrated.cwd": "dbt",
     "files.associations": {
-        // the pattern on the left side can be whatever you want: e.g.
-        "**/dbt/**/*.sql": "jinja-sql", // just the .sqlfiles inside of dbt
-    
-        // optional: don't format models in `target/` dir
-        "**/dbt/target/**/*.sql": "plaintext",
-        // Make jinja work for `yaml` and `md` files
-        "**/dbt/**/*.yaml": "jinja-yaml",
-         "**/dbt/**/*.yml": "jinja-yaml",
-        "**/dbt/**/docs/**/*.md": "jinja-md",
+
     
         // the vscode-dbt docs say you may need this
         "editor.quickSuggestions": {

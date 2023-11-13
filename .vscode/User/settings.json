@@ -1,0 +1,24 @@
+{
+    "terminal.integrated.defaultProfile.windows": "PowerShell",
+    "explorer.confirmDragAndDrop": false,
+    "explorer.confirmDelete": false,
+    "files.associations": {
+        // the pattern on the left side can be whatever you want: e.g.
+        "**/dbt/**/*.sql": "jinja-sql", // just the .sqlfiles inside of dbt
+    
+        // optional: don't format models in `target/` dir
+        "**/dbt/target/**/*.sql": "plaintext",
+        // Make jinja work for `yaml` and `md` files
+        "**/dbt/**/*.yaml": "jinja-yaml",
+         "**/dbt/**/*.yml": "jinja-yaml",
+        "**/dbt/**/docs/**/*.md": "jinja-md",
+    },
+    "git.confirmSync": false,
+    "git.autofetch": true,
+    "git.rebaseWhenSync": true,
+    "redhat.telemetry.enabled": false,
+    "git.enableSmartCommit": true,
+    "diffEditor.ignoreTrimWhitespace": false,
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 1001
+}

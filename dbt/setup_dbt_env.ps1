@@ -1,23 +1,52 @@
-cd dbt
-
-./.dbtenv/Scripts/activate.ps1
-
-# Installerer pakker før https_proxy forsvinner :)
-dbt deps
-
-if ($env:DBT_DB_TARGET) {
-  echo "Current setup: $env:DBT_DB_SCHEMA ($env:DBT_DB_TARGET)"
-  $changeProfile = Read-Host -Prompt "Rerun setup? (y/n)"
-  $changeProfile = $changeProfile.substring(0,1).ToLower()
-  if ($changeProfile -ne "y") {
-    exit
-  }
+if ((Read-Host -Prompt "dbt development? (enter/n)") -eq "n") {
+  exit
 }
 
 
+#Function to set up a virtual env for dbt
+function Add-dbtenv {
+  # Create environment (https://docs.python.org/3/library/venv.html)
+  python -m venv .dbtenv
+  # And activate
+  ./.dbtenv/Scripts/activate.ps1
+  # Install these packages to forsce python to use Windows Certificate Store.
+  python -m pip install setuptools-scm pip-system-certs --trusted-host pypi.org --trusted-host  files.pythonhosted.org
+  # Latest pip
+  python -m pip install --upgrade pip
+  # Install the latest dbt
+  python -m pip install -r requirements.txt
+}
+
+#Verify correct directory
+$CurrentDirectory = Get-Location
+$leaf = Split-Path -Leaf $CurrentDirectory
+if ($leaf -ne "dbt") {
+  Try {
+    cd dbt -ErrorAction Stop
+  }
+  Catch [System.Management.Automation.ItemNotFoundException]{
+    Write-Host "Unable to locate dbt-dir! Exiting... "
+    BREAK
+  }
+}
+
+#Check if environment exists
+$dbtEnv_exists = Test-Path -Path .dbtenv
+if (-Not $dbtEnv_exists) {
+  Add-dbtenv
+}
+Else{
+  if ((Read-Host -Prompt "Update .dbtenv? (enter/y)") -eq "y") {
+    Add-dbtenv
+  }
+}
+
+./.dbtenv/Scripts/activate.ps1
+dbt deps
+
 $target = Read-Host -Prompt "Target db"
 $target = $target.ToUpper()
-$schema = Read-Host -Prompt "Proxy schema"
+$schema = "dvh_arb_person"
 $creds = Get-Credential
 
 $username = $creds.Username

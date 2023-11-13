@@ -1,7 +1,8 @@
+$schema = <INSERT HERE>
+
 if ((Read-Host -Prompt "dbt development? (enter/n)") -eq "n") {
   exit
 }
-
 
 #Function to set up a virtual env for dbt
 function Add-dbtenv {
@@ -46,7 +47,6 @@ dbt deps
 
 $target = Read-Host -Prompt "Target db"
 $target = $target.ToUpper()
-$schema = "dvh_arb_person"
 $creds = Get-Credential
 
 $username = $creds.Username

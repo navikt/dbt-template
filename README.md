@@ -1,7 +1,7 @@
 ## Nytt dbt prosjekt
 
 ### Utvikling
-i settings.json er det et oppsett for å formattere og konfigurere vscode til å fungere bra med dbt. Det er blant annet deaktivert syntaks highlightnig for filer i target-mappen slik at man får et hint om at man er i ferd med å redigere feil sql fil.
+I mappen ```vscode-innstillinger``` er det jsonfiler som kan legge i en ```.vscode``` slik at det detekteres av Vscoe. I settings.json er det et oppsett for å formattere og konfigurere vscode til å fungere bra med dbt. Det er blant annet deaktivert syntaks highlightnig for filer i target-mappen slik at man får et hint om at man er i ferd med å redigere feil sql fil.
 
 Det er også mulig å gjøre disse innstillingene generelle, slik at vi ikke trenger å ha disse filene for hvert dbt prosjekt. Dette er en pågående prosess og ligger under ```.vscode/User/settings.json```
 

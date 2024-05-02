@@ -6,9 +6,9 @@ profil:
       user: "{{env_var('DBT_ENV_SECRET_USER')}}"
       pass: "{{env_var('DBT_ENV_SECRET_PASS')}}"
       protocol: tcp
-      host: dm07-scan.adeo.no
+      host: "{{env_var('DBT_DB_DSN', 'dmv07-scan.adeo.no')}}"
       port: 1521
-      service: dwhu1
+      service: ccdwhu1_ha
       database: dwhu1
       schema: "{{env_var('DBT_DB_SCHEMA')}}"
       threads: 10
@@ -17,9 +17,10 @@ profil:
       user: "{{env_var('DBT_ENV_SECRET_USER')}}"
       pass: "{{env_var('DBT_ENV_SECRET_PASS')}}"
       protocol: tcp
-      host: dm07-scan.adeo.no
+      host: "{{env_var('DBT_DB_DSN', 'dm07-scan.adeo.no')}}"
       port: 1521
       service: dwhr
+      database: dwhpr
       schema: "{{env_var('DBT_DB_SCHEMA')}}"
       threads: 10
     Q:
@@ -27,9 +28,10 @@ profil:
       user: "{{env_var('DBT_ENV_SECRET_USER')}}"
       pass: "{{env_var('DBT_ENV_SECRET_PASS')}}"
       protocol: tcp
-      host: dm07-scan.adeo.no
+      host: "{{env_var('DBT_DB_DSN', 'dmv04-scan.adeo.no')}}"
       port: 1521
-      service: dwhq0
+      service: ccdwhq0_ha
+      database: dwhq0
       schema: "{{env_var('DBT_DB_SCHEMA')}}"
       threads: 10
     P:
@@ -37,10 +39,12 @@ profil:
       user: "{{env_var('DBT_ENV_SECRET_USER')}}"
       pass: "{{env_var('DBT_ENV_SECRET_PASS')}}"
       protocol: tcp
-      host: dm08-scan.adeo.no
+      host: "{{env_var('DBT_DB_DSN', 'dm08-scan.adeo.no')}}"
       port: 1521
       service: dwh_ha
+      database: dwhpr
       schema: "{{env_var('DBT_DB_SCHEMA')}}"
       threads: 10
 config:
   send_anonymous_usage_stats: False
+  quiet: true

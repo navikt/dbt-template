@@ -38,3 +38,8 @@ ENV/
 env.bak/
 venv.bak/
 
+
+# Folders
+target/
+dbt_packages/
+logs/

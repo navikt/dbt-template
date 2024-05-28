@@ -37,3 +37,6 @@ models:
   '<navn på dbt prosjekt>': # Refererer til prosjektnavn. Under her et path til hver modell:
     example:
       +materialized: view
+
+flags:
+  send_anonymous_usage_stats: False

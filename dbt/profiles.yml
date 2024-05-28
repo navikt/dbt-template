@@ -1,6 +1,17 @@
 profil:
   target: "{{env_var('DBT_DB_TARGET')}}"
   outputs:
+    UT:
+      type: oracle
+      user: "{{env_var('DBT_ENV_SECRET_USER')}}"
+      pass: "{{env_var('DBT_ENV_SECRET_PASS')}}"
+      protocol: tcp
+      host: "{{env_var('DBT_DB_DSN', '10.51.9.59')}}"
+      port: 1521
+      service: dwh_td
+      database: dwh_td
+      schema: "{{env_var('DBT_DB_SCHEMA')}}"
+      threads: 10
     U:
       type: oracle
       user: "{{env_var('DBT_ENV_SECRET_USER')}}"
@@ -46,5 +57,4 @@ profil:
       schema: "{{env_var('DBT_DB_SCHEMA')}}"
       threads: 10
 config:
-  send_anonymous_usage_stats: False
   quiet: true

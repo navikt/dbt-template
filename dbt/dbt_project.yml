@@ -40,3 +40,4 @@ models:
 
 flags:
   send_anonymous_usage_stats: False
+  quiet: true

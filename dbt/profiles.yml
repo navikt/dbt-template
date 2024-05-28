@@ -56,5 +56,3 @@ profil:
       database: dwhpr
       schema: "{{env_var('DBT_DB_SCHEMA')}}"
       threads: 10
-config:
-  quiet: true

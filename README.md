@@ -6,20 +6,17 @@
 
 
 For å kjøre dbt prosjektet fra utviklerimage må dbt ha tilgang til secrets for:
-- miljø
+- miljø (Spesifisert i profiles.yml)
 - komponentskjema
 - personlig brukernavn
 - personlig passord
 
-Disse secretene settes opp med skriptet `setup_db_user.ps1`, som setter dem som miljøvariabler. Skriptet kjøres fra kommandolinjen og den må kjøres fra dbt folderen fordi skritet også setter pathen for profiles.yml filen.
-
-Eksempel på kjøring:
-
- ```PS C:\datavarehus\dvh_arb_cv\dbt> ./setup_db_user.ps1```
+Disse secretene settes opp med skriptet [setup_db_user.ps1](https://github.com/navikt/dbt-i-nav/blob/main/start_vscode_dbt.ps1) (for VDI) eller [start_vscode_dbt_laptop.ps1]([https://github.com/navikt/dbt-i-nav/blob/main/start_vscode_dbt.ps1](https://github.com/navikt/dbt-i-nav/blob/main/start_vscode_dbt_laptop.ps1) (for dbt rett fra egen laptop), som setter dem som miljøvariabler. Skriptet kjøres fra snarvei som det finnes [egen oppskrift på](https://navikt.github.io/dbt-i-nav/Installasjon-p%C3%A5-VDI/dbt-power-user/).
 
 ### Schedulering
 
 dbt_run.py er et skript for schedulere dbt prosjektet i Airflow. Denne filen må endres til å passe sammen med secrets håndteringen til teamet.
+Denne løsningen er underutfasing til fordel for en egen dbt_operator innebygd i dataverk.
 
 ### Resources:
 - Learn more about dbt [in the docs](https://docs.getdbt.com/docs/introduction)

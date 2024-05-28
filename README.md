@@ -11,7 +11,7 @@ For å kjøre dbt prosjektet fra utviklerimage må dbt ha tilgang til secrets fo
 - personlig brukernavn
 - personlig passord
 
-Disse secretene settes opp med skriptet [setup_db_user.ps1](https://github.com/navikt/dbt-i-nav/blob/main/start_vscode_dbt.ps1) (for VDI) eller [start_vscode_dbt_laptop.ps1]([https://github.com/navikt/dbt-i-nav/blob/main/start_vscode_dbt.ps1)(https://github.com/navikt/dbt-i-nav/blob/main/start_vscode_dbt_laptop.ps1) (for dbt rett fra egen laptop), som setter dem som miljøvariabler. Skriptet kjøres fra snarvei som det finnes [egen oppskrift på](https://navikt.github.io/dbt-i-nav/Installasjon-p%C3%A5-VDI/dbt-power-user/).
+Disse secretene settes opp med skriptet [setup_db_user.ps1](https://github.com/navikt/dbt-i-nav/blob/main/start_vscode_dbt.ps1) (for VDI) eller [start_vscode_dbt_laptop.ps1](https://github.com/navikt/dbt-i-nav/blob/main/start_vscode_dbt.ps1)(https://github.com/navikt/dbt-i-nav/blob/main/start_vscode_dbt_laptop.ps1) (for dbt rett fra egen laptop), som setter dem som miljøvariabler. Skriptet kjøres fra snarvei som det finnes [egen oppskrift på](https://navikt.github.io/dbt-i-nav/Installasjon-p%C3%A5-VDI/dbt-power-user/).
 
 ### Schedulering
 
